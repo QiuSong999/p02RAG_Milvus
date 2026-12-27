@@ -1,0 +1,24 @@
+
+"""
+embedding:文本向量化模块。
+    主要职责：
+        1. 读取 .env 中的 DashScope API Key。
+        2. 配置 Embedding 模型。
+        3. 返回可用于文本向量化的对象。
+"""
+
+import os                           #导入 Python 的 os 模块，后面用它读取环境变量中的 API Key
+from dotenv import load_dotenv      #导入 load_dotenv() 函数，用来读取 .env 文件中的配置
+from langchain_openai import OpenAIEmbeddings   #创建Embedding模型对象
+
+
+load_dotenv()   #读取项目根目录下的 .env 文件
+
+### 1、 创建 Embedding 模型对象
+embeddings = OpenAIEmbeddings(
+    model="qwen3.7-text-embedding-flash",
+    api_key=os.getenv("dashscope_api_key"),
+    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    check_embedding_ctx_length=False
+)
+
